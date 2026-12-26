@@ -5,8 +5,9 @@ button{font:inherit;color:inherit;cursor:pointer}svg{display:block}
 .app{min-height:100%}.rail{display:none}.main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 18px 16px;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold)}
 .brand{display:flex;align-items:center;gap:10px}.brand img{width:34px;height:34px;border-radius:9px}.brand b{display:block;font-size:12px;letter-spacing:.14em}.brand span{display:block;font-size:11px;opacity:.7}
-.top .brand.m{gap:12px;min-width:0}.top .brand.m img{width:52px;height:52px;border-radius:12px;flex:none}.top .brand.m b{font-size:25px;line-height:1.05;letter-spacing:.02em;white-space:nowrap}.top .brand.m span{font-size:25px;line-height:1.1;opacity:.8;font-weight:500}
-@media (max-width:1023px){.top .fy{position:absolute;right:16px;top:calc(48px + env(safe-area-inset-top));padding:6px 11px;font-size:13px;flex:none}}
+.top .brand.m{gap:10px;min-width:0}.top .brand.m img{width:42px;height:42px;border-radius:10px;flex:none}.top .brand.m b{font-size:18px;line-height:1.1;letter-spacing:.06em;white-space:nowrap}.top .brand.m span{font-size:16px;line-height:1.2;opacity:.8;font-weight:500}
+@media (max-width:1023px){.top .fy{flex:none;padding:6px 11px;font-size:13px}}
+@media (max-width:389px){.top{padding-left:14px;padding-right:14px}.top .brand.m img{width:36px;height:36px}.top .brand.m b{font-size:15.5px;letter-spacing:.03em}.top .brand.m span{font-size:14px}.top .fy{padding:5px 9px}}
 .top h1.d{display:none}.fy{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 12px;font-weight:600;font-size:14px;color:#fff}
 .fy svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2}
 .view{padding:16px;max-width:1280px;margin:0 auto;outline:none}
