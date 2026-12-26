@@ -15,8 +15,8 @@ const DEF={
  cover:['Dividend cover','Basic EPS ÷ dividend per share. Higher means more earnings retained.'],
  grossProfit:['Gross profit','Revenue less cost of sales. Available FY2021–FY2025.'],
  grossMargin:['Gross margin','Gross profit ÷ revenue. Available FY2021–FY2025.'],
- netDebt:['Net debt','Borrowings and lease liabilities less cash, as reported by Kingspan at year end.'],
- leverage:['Net debt / EBITDA','Leverage as reported by Kingspan for the year (covenant-style measure).'],
+ netDebt:['Net debt','Year-end net debt as reported by Kingspan. From FY2019 it is shown pre-IFRS 16 (excluding lease liabilities), per banking covenants.'],
+ leverage:['Net debt / EBITDA','As reported by Kingspan. From FY2019 calculated pre-IFRS 16, per banking covenants.'],
  cash:['Cash & equivalents','Year-end cash and cash equivalents. Available FY2021–FY2025.'],
  opCF:['Operating cash flow','Net cash from operating activities. Available FY2021–FY2025.'],
  totalAssets:['Total assets','Year-end consolidated total assets.'],totalLiabilities:['Total liabilities','Total assets less total equity.'],totalEquity:['Total equity','Equity including non-controlling interests.'],
@@ -129,7 +129,7 @@ function perf(y){const d=isD(y);
  ${kpi('patMargin',fp(M.patMargin(y)),delta(ppt(M.patMargin,y),'ppt'),C.perf)}${kpi('eps',fc(hv('eps',y)),delta(yoy(k=>hv('eps',k),y)),C.ret)}${kpi('grossProfit',fm(gp),d?delta(yoy(k=>dv('grossProfit',k),y)):'<div class="d na">Detail from FY2021</div>',C.pos)}${kpi('grossMargin',fp(M.grossMargin(y)),d?delta(ppt(M.grossMargin,y),'ppt'):'<div class="d na">Detail from FY2021</div>',C.pos)}</div>
  ${card('Revenue & trading profit','FY2011–FY2025 · tap a year for values',legend([['Revenue',C.perf],['Trading profit',C.perf2]])+'<div class="chart" id="chRev"></div>')}
  <div class="duo">${card('Margin trend','Trading, net and gross margin',legend([['Trading',C.perf,1],['Net',C.retD,1],['Gross (FY21+)',C.cash,1]])+'<div class="chart" id="chMar"></div>')}${card('Basic EPS','Euro cent per share','<div class="chart" id="chEps"></div>')}</div>
- ${d?card('Revenue to profit after tax','FY'+y+' · €','<div class="chart" id="wf"></div>'+`<div class="note">Operating profit shown after intangible amortisation, so it is below reported trading profit (${fm(hv('tradingProfit',y))}). Finance &amp; tax includes other non-operating items.</div>`,'wfc'):card('Revenue to profit after tax','FY'+y,'<div class="banner">The income statement breakdown is available for FY2021–FY2025. Select a year from FY2021 onwards to view it.</div>')}${foot()}`}
+ ${d?card('Revenue to profit after tax','FY'+y+' · €','<div class="chart" id="wf"></div>'+`<div class="note">Operating profit is after intangible amortisation${y===2022?' and a non-trading item':''}, so it is below reported trading profit (${fm(hv('tradingProfit',y))}). Finance &amp; tax includes other non-operating items.</div>`,'wfc'):card('Revenue to profit after tax','FY'+y,'<div class="banner">The income statement breakdown is available for FY2021–FY2025. Select a year from FY2021 onwards to view it.</div>')}${foot()}`}
 function wfSteps(y){const r=hv('revenue',y),gp=dv('grossProfit',y),op=dv('operatingProfit',y),pat=hv('pat',y);return[{n:'Revenue',v:r,total:1},{n:'Cost of sales',v:gp-r},{n:'Gross profit',v:gp,total:1},{n:'Operating costs',v:op-gp},{n:'Operating profit',v:op,total:1},{n:'Finance & tax',v:pat-op},{n:'Profit after tax',v:pat,total:1}]}
 function cash(y){const d=isD(y),o=dv('opCF',y),i=dv('invCF',y),f=dv('finCF',y);
  reg('chNd',{labels:Y(),sel:y,axisL:true,af:fa,vf:fa,aria:'Net debt and leverage',bars:[{name:'Net debt',color:C.cash,vals:ser('netDebt',Y())}],lines:[{name:'Net debt / EBITDA',color:C.navy,axis:'r',vals:ser('leverage',Y()),vf:v=>v.toFixed(2)+'×',af:v=>v.toFixed(1)+'×'}]});
